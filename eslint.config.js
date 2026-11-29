@@ -233,6 +233,10 @@ export default defineConfig(
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@typescript-eslint/unbound-method': 'off',
+      // Test doubles are partial object literals cast to the class they stand
+      // in for (an Express Request is an IncomingMessage), and Nest's testing
+      // options are declared as classes but taken as literals.
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
   },
 

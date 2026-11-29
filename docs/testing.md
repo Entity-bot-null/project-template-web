@@ -145,8 +145,8 @@ base or a form pointing elsewhere, a file from another origin, and any of these 
 for an `@import`, a `url()` or an `image-set()` candidate from another origin (a web font's
 stylesheet: self-host it) or a `data:` URL that is not an image (the preview server of
 the E2E tests sends no CSP, so only this check sees them before production). The web app's budget is its measured
-build rounded up (initial JavaScript 110 kB, the lazy error tracking chunk 35 kB, the lazy Web
-Vitals chunks 5 kB, the lazy account and admin pages 13 kB, all JavaScript 158 kB, CSS 5 kB). The initial
+build rounded up (initial JavaScript 111 kB, the lazy error tracking chunk 35 kB, the lazy Web
+Vitals chunks 5 kB, the lazy account and admin pages 13 kB, all JavaScript 160 kB, CSS 5 kB). The initial
 JavaScript is what `index.html` loads before the app starts: its entry script and every chunk it
 preloads, so code the bundler splits into a shared chunk still counts, whatever its name. Each
 project should set its own from its targets (device class, network, Core Web Vitals goals) and

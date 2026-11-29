@@ -37,7 +37,7 @@ services:
     <<: *hardening
     logging: *logging
     # Tag for readers, digest for the server (Dependabot updates both).
-    image: caddy:2.11.7-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     # Ports 80 and 443 are privileged: the one capability Caddy keeps.
     cap_add: [NET_BIND_SERVICE]
@@ -141,7 +141,7 @@ services:
     profiles: [db]
     # Tag for readers, digest for the server (Dependabot updates both): the
     # PostgreSQL of development and CI.
-    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     restart: unless-stopped
     # As the postgres user from the start: no privilege to drop, and the data
     # directory is its own.
@@ -186,7 +186,7 @@ services:
     <<: *hardening
     logging: *logging
     profiles: [db]
-    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     restart: unless-stopped
     user: postgres
     entrypoint: ['/bin/sh', '/usr/local/bin/backup.sh']
@@ -230,7 +230,7 @@ services:
     logging: *logging
     # Tag for readers, digest for the server (Dependabot updates both): the
     # Redis of development and CI.
-    image: redis:8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0
+    image: redis:8-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
     restart: unless-stopped
     user: redis
     # REDIS_PASSWORD, the app user's; the API's REDIS_URL carries the same.
