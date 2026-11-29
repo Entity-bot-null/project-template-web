@@ -313,7 +313,7 @@ Recetas paso a paso, con código que pasa todos los gates, en [how-to.md](how-to
 | Un job en una sola instancia, un mensaje una vez | [Run a job on one instance](how-to.md#run-a-job-on-one-instance-or-process-a-message-once) |
 | Otra app o un worker                             | [Add another app](how-to.md#add-another-app-or-a-background-worker)                        |
 
-Las reglas que sigue todo cambio: [ENGINEERING_STANDARDS.md](../ENGINEERING_STANDARDS.md).
+Las reglas que sigue todo cambio: [engineering-standards.md](engineering-standards.md).
 
 ### 3.4 Cambia el contrato de la API
 
@@ -441,7 +441,7 @@ gh pr create --fill        # o ábrelo en GitHub
   en la rama.
 - Consigue una revisión ([code-review.md](code-review.md)) y responde a cada comentario.
 - Squash merge y borra la rama. El cambio está terminado cuando se cumple la
-  [Definition of Done](../DEFINITION_OF_DONE.md).
+  [Definition of Done](definition-of-done.md).
 
 ## 6. Configuración
 
@@ -1089,8 +1089,8 @@ docker-compose.yml        base de datos, Redis, Mailpit, servicios opcionales, s
 
 | Documento                                                                                                                                                                                                                                            | Léelo para                                |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| [ENGINEERING_STANDARDS.md](../ENGINEERING_STANDARDS.md)                                                                                                                                                                                              | las reglas, en una página                 |
-| [CONTRIBUTING.md](../CONTRIBUTING.md), [DEFINITION_OF_DONE.md](../DEFINITION_OF_DONE.md), [definition-of-ready.md](definition-of-ready.md)                                                                                                           | cómo llega un cambio a `main`             |
+| [engineering-standards.md](engineering-standards.md)                                                                                                                                                                                                 | las reglas, en una página                 |
+| [CONTRIBUTING.md](../CONTRIBUTING.md), [definition-of-done.md](definition-of-done.md), [definition-of-ready.md](definition-of-ready.md)                                                                                                              | cómo llega un cambio a `main`             |
 | [architecture.md](architecture.md), [api-conventions.md](api-conventions.md), [error-handling.md](error-handling.md), [database.md](database.md)                                                                                                     | cómo está organizado el código            |
 | [how-to.md](how-to.md)                                                                                                                                                                                                                               | recetas para los cambios habituales       |
 | [testing.md](testing.md)                                                                                                                                                                                                                             | tests, cobertura, presupuesto             |

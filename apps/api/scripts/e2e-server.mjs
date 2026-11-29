@@ -1,4 +1,4 @@
-// The API for the end-to-end suite, started by Playwright (playwright.config.ts):
+// The API for the end-to-end suite, started by Playwright (e2e/playwright.config.ts):
 // prepares `<db>_e2e` on the server DATABASE_URL points to (created when
 // missing, migrated, emptied, seeded with the development accounts), then runs
 // the BUILT API on it in production mode. Run `pnpm build` first.
@@ -43,7 +43,7 @@ await admin.end();
 // it outside tests; the file never overrides a variable that is set, and an
 // empty value is unset). The signing secret is throwaway, one per run. Links
 // in messages point to the web app the suite opens (APP_ORIGIN, from
-// playwright.config.ts): http on loopback, which production accepts there
+// e2e/playwright.config.ts): http on loopback, which production accepts there
 // only, like Mailpit's SMTP without TLS (docs/security.md#email).
 const runEnv = {
   ...process.env,

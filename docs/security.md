@@ -523,7 +523,7 @@ Logs, error reports and spans leave the process; credentials must not. Three lay
 
 1. **Nothing sensitive is logged on purpose:** the access log records method, path (no query
    string), status, duration, IP and user id; error lines record the stack; no code logs headers,
-   cookies, bodies, tokens or env values (review rule, ENGINEERING_STANDARDS.md).
+   cookies, bodies, tokens or env values (review rule, docs/engineering-standards.md).
 2. **Automatic redaction** (`apps/api/src/observability/redact.ts`) of everything the logger prints, whatever a
    developer passes to it: values under sensitive keys (`password`, `passwordHash`, `token`,
    `accessToken`, `refreshToken`, `authorization`, `cookie`, `set-cookie`, `apiKey`, `secret`,
@@ -825,7 +825,7 @@ required check):
   only, which sends nothing a normal visitor would not. Never run active scans against a shared
   environment without its owners' agreement.
 
-Rule levels live in `.zap/rules.tsv`: FAIL for what the template guarantees (security headers, no
+Rule levels live in `.github/zap-rules.tsv`: FAIL for what the template guarantees (security headers, no
 version or error disclosure, no injection), WARN for what depends on the deployment (HSTS at the
 edge), IGNORE for informational noise, each with its reason. Reports are kept 30 days as the
 `zap-reports-*` artifact. The scans are unauthenticated: they reach what an anonymous visitor

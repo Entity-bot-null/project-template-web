@@ -21,7 +21,7 @@
     "test": "pnpm --recursive test",
     "test:coverage": "pnpm --recursive test:coverage",
     "test:integration": "pnpm --filter api test:integration",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
     "test:scripts": "node --test \"scripts/*.test.mjs\"",
     "security": "pnpm audit --audit-level=high && pnpm deps:check && pnpm secrets:scan",
     "deps:check": "node scripts/check-dependencies.mjs",

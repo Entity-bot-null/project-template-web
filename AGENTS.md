@@ -1,6 +1,6 @@
 # Instructions for AI coding agents
 
-Read [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md) first, then the doc in `docs/` for the
+Read [docs/engineering-standards.md](docs/engineering-standards.md) first, then the doc in `docs/` for the
 area you touch. [docs/manual.md](docs/manual.md) lists every command. For the usual changes (table, API module,
 endpoint, screen, environment variable, role, dependency) follow the recipe in
 [docs/how-to.md](docs/how-to.md); errors and fixes are in

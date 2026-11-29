@@ -34,10 +34,12 @@
 # /.dockerignore                 @your-org/maintainers
 # /docker-compose.yml            @your-org/maintainers
 # Release management.
-# /release-please-config.json    @your-org/maintainers
+# /.github/release-please-config.json @your-org/maintainers
 # Gates: CI, hooks and the checks they run. Owning this file is what keeps
 # the rules above from being edited away.
 # /.github/                      @your-org/maintainers
+# The rules of the dynamic analysis live in .github/: after it, so they win.
+# /.github/zap-rules.tsv          @your-org/security-reviewers
 # /.husky/                       @your-org/maintainers
 # /scripts/                      @your-org/maintainers
 # /eslint.config.js              @your-org/maintainers
@@ -45,4 +47,3 @@
 # /.secretlintrc.json            @your-org/maintainers
 # /.secretlintignore             @your-org/maintainers
 # /.semgrepignore                @your-org/security-reviewers
-# /.zap/                         @your-org/security-reviewers

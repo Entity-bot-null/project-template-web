@@ -227,9 +227,11 @@ export default defineConfig(
     },
   },
 
-  // Tests: mocks and fixtures need some latitude.
+  // Tests: mocks and fixtures need some latitude. The browser suite's
+  // configuration is not a test: it keeps the strict rules.
   {
     files: ['**/*.spec.{ts,tsx}', 'apps/api/test/**', 'e2e/**'],
+    ignores: ['e2e/playwright.config.ts'],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@typescript-eslint/unbound-method': 'off',
@@ -259,7 +261,6 @@ export default defineConfig(
       'apps/landing/scripts/**',
       'scripts/**',
       'e2e/**',
-      'playwright.config.ts',
     ],
     rules: {
       'no-restricted-properties': ['error', ...RAW_SQL_BAN],

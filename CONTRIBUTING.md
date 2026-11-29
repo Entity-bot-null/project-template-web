@@ -13,7 +13,7 @@ Then follow the quick start in the [README](README.md). `pnpm install` also inst
    ([docs/branching.md](docs/branching.md)). Never commit to `main`.
 3. **Contract first** when the API changes: schemas and controller signatures, `pnpm contract`,
    review the `openapi/openapi.json` diff ([openapi/README.md](openapi/README.md)).
-4. **Code and tests together.** Follow [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md); tests as
+4. **Code and tests together.** Follow [docs/engineering-standards.md](docs/engineering-standards.md); tests as
    described in [docs/testing.md](docs/testing.md). Step-by-step recipes for the usual changes
    (tables, API modules, screens, variables, roles, dependencies): [docs/how-to.md](docs/how-to.md);
    when something fails: [docs/troubleshooting.md](docs/troubleshooting.md).
@@ -28,7 +28,7 @@ Then follow the quick start in the [README](README.md). `pnpm install` also inst
 9. **Review:** at least one approval ([docs/code-review.md](docs/code-review.md)). Address every
    comment.
 10. **Merge** with squash, delete the branch. Done means the
-    [Definition of Done](DEFINITION_OF_DONE.md) holds.
+    [Definition of Done](docs/definition-of-done.md) holds.
 11. **Release:** the merged title lands in the open release pull request (next version and
     changelog); merging that one tags and publishes the release ([docs/ci-cd.md](docs/ci-cd.md#releases)).
 
