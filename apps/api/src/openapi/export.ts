@@ -11,6 +11,7 @@ import { buildOpenApiDocument, OPENAPI_JSON_PATH } from './openapi.js';
 // given as first argument. The app is created but never initialized, so no
 // database connection is opened: only the environment must be valid.
 const target = process.argv[2] === undefined ? OPENAPI_JSON_PATH : resolve(process.argv[2]);
+// eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- Nest declares its application options as a class but takes them as an object literal.
 const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: false });
 configureApp(app);
 writeFileSync(target, `${JSON.stringify(buildOpenApiDocument(app), null, 2)}\n`);

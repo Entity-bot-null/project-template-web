@@ -9,6 +9,7 @@ import { buildOpenApiDocument } from './openapi/openapi.js';
 
 // The HTTP server, started by main.ts once observability is up.
 export async function startServer(logger: LoggerService): Promise<void> {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- Nest declares its application options as a class but takes them as an object literal.
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger });
   configureApp(app);
 

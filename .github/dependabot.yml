@@ -3,6 +3,20 @@
 # (minimumReleaseAge): a younger version would not install. Security updates
 # (Dependabot alerts) are not delayed by the cooldown (docs/security.md#dependency-maintenance).
 version: 2
+# One pull request for the images PostgreSQL, Redis and Mailpit run from in
+# CI (the tool images), in development (docker-compose.yml) and on the server
+# (deploy/vps/compose.yaml): scripts/tool-image.test.mjs requires the same tag
+# and digest in all three, and apart, one ecosystem's pull request moved them
+# in its files only and failed. The other tool images and the compose files'
+# other images (Caddy, the observability backend) come in it too. Its
+# schedule and commit message are the group's; its ecosystems may not set
+# them.
+multi-ecosystem-groups:
+  images:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
 updates:
   - package-ecosystem: npm
     directory: /
@@ -27,11 +41,20 @@ updates:
         patterns:
           - prisma
           - '@prisma/*'
+      # OpenTelemetry JS releases its stable packages (3.x) and its
+      # experimental ones (0.x) together, each line usable only with the
+      # other, and the contrib instrumentations follow them
+      # (scripts/dependency-policy.json, releaseSets): one pull request moves
+      # them all, majors included. Apart, SDK 3.0's packages came in four
+      # pull requests that could only fail one by one.
+      opentelemetry:
+        patterns:
+          - '@opentelemetry/*'
       # The two catch-all groups match every name ('*') on purpose. A
       # dependency that several groups match goes to the most specific one
       # (Dependabot's updater scores the patterns: an exact name 1000, a group
       # with no patterns 500, `@prisma/*` 94, `*` 1), not to the first one
-      # listed: without '*' these two outranked the group above, and
+      # listed: without '*' these two outranked the groups above, and
       # `@prisma/client` came in production, apart from its set.
       development:
         patterns: ['*']
@@ -84,8 +107,8 @@ updates:
   # every one of these (dependabot/dependabot-core#15237).
   - package-ecosystem: docker
     directory: /scripts/tool-images
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: images
+    patterns: ['*']
     cooldown:
       default-days: 7
     ignore:
@@ -103,20 +126,16 @@ updates:
       # this image together, by hand (docs/ci-cd.md#ubuntu).
       - dependency-name: docker/library/ubuntu
         update-types: [version-update:semver-major, version-update:semver-minor]
-    groups:
-      tools:
-        patterns: ['*']
-    commit-message:
-      prefix: ci
 
-  # docker-compose.yml, and the reference server deployment's pinned images:
+  # docker-compose.yml: the development services and the production-like
+  # stack's images; and the reference server deployment's pinned images:
   # Caddy, PostgreSQL and Redis (deploy/vps/compose.yaml).
   - package-ecosystem: docker-compose
     directories:
       - /
       - /deploy/vps
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: images
+    patterns: ['*']
     cooldown:
       default-days: 7
     ignore:
@@ -128,8 +147,6 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: redis
         update-types: [version-update:semver-major]
-    commit-message:
-      prefix: build
 
   # The Terraform providers of infra/terraform/digitalocean: the exact version
   # in versions.tf and the checksums of .terraform.lock.hcl, for the platforms

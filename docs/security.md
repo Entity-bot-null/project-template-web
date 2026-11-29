@@ -693,8 +693,10 @@ request with the reason. `pnpm-lock.yaml` diffs are shown in review, not collaps
 **Release sets**: the members of a set that the workspace uses directly resolve to one version in
 `pnpm-lock.yaml`. Prisma's CLI, client and driver adapter are one: the CLI generates the code the
 client runs, so an update that moved the client alone (the trust policy had refused the CLI's new
-version) would build and pass the tests with two releases mixed. Each set has a Dependabot group of
-its own.
+version) would build and pass the tests with two releases mixed. OpenTelemetry JS is two: its
+stable packages (3.x) and its experimental ones (0.x), each released together and pinning the other
+line exactly. Each set has a Dependabot group of its own (OpenTelemetry's two share one, with the
+contrib instrumentations).
 
 **Exceptions** (a license or a source) go in `scripts/dependency-policy.json` with the reason; the
 file is owned by the maintainers (`CODEOWNERS`). A dependency nobody imports any more is removed in

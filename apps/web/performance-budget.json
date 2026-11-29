@@ -1,10 +1,10 @@
 {
-  "$comment": "Gzip size budgets for the built web assets, checked by `pnpm perf:check` after `pnpm build`. Set from the template's measured build rounded up: the initial JavaScript (every visit: the entry index.html loads and the chunks it preloads, whatever the bundler names them) 108.8 kB, the error tracking chunk (fetched only when WEB_SENTRY_DSN is set) 31 kB, the Web Vitals chunks (fetched after the first render, the library only for sampled page loads) 4.3 kB, the account and admin pages (password recovery and change, sign-up and its confirmation, change of email and its undo, invitations and their acceptance, fetched when opened, with the helpers only they use) 12.5 kB, the focus and error handling of their forms included, CSS 0.6 kB. The total keeps a new lazy chunk from hiding outside the named ones; it grew from 145 to 157 kB with the account and admin pages, and to 158 kB with the session store's sign-out guarantees across tabs (logouts that name the sessions they end, 157.1 kB measured, as perf:check reports it). Each project sets its own from its performance targets (docs/testing.md#performance-budget).",
+  "$comment": "Gzip size budgets for the built web assets, checked by `pnpm perf:check` after `pnpm build`. Set from the template's measured build rounded up: the initial JavaScript (every visit: the entry index.html loads and the chunks it preloads, whatever the bundler names them) 110.4 kB since react-router 8.5 (the line with the fixes of GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj, whose form helpers the entry now loads as a shared chunk; 108.9 kB with 8.4), the error tracking chunk (fetched only when WEB_SENTRY_DSN is set) 31 kB, the Web Vitals chunks (fetched after the first render, the library only for sampled page loads) 4.3 kB, the account and admin pages (password recovery and change, sign-up and its confirmation, change of email and its undo, invitations and their acceptance, fetched when opened, with the helpers only they use) 12.5 kB, the focus and error handling of their forms included, CSS 0.6 kB. The total keeps a new lazy chunk from hiding outside the named ones; it grew from 145 to 157 kB with the account and admin pages, to 158 kB with the session store's sign-out guarantees across tabs (logouts that name the sessions they end, 157.1 kB measured, as perf:check reports it), and to 160 kB with react-router 8.5 (159.4 kB measured). Each project sets its own from its performance targets (docs/testing.md#performance-budget).",
   "budgets": [
     {
       "name": "JavaScript, initial",
       "initial": true,
-      "maxGzipKb": 110
+      "maxGzipKb": 111
     },
     {
       "name": "JavaScript, error tracking (lazy, only when configured)",
@@ -24,7 +24,7 @@
     {
       "name": "JavaScript, total",
       "pattern": "\\.m?js$",
-      "maxGzipKb": 158
+      "maxGzipKb": 160
     },
     {
       "name": "CSS",
