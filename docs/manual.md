@@ -304,7 +304,7 @@ Step-by-step recipes with code that passes every gate, in [how-to.md](how-to.md)
 | A job on one instance, a message handled once | [Run a job on one instance](how-to.md#run-a-job-on-one-instance-or-process-a-message-once) |
 | Another app or a worker                       | [Add another app](how-to.md#add-another-app-or-a-background-worker)                        |
 
-The rules every change follows: [ENGINEERING_STANDARDS.md](../ENGINEERING_STANDARDS.md).
+The rules every change follows: [engineering-standards.md](engineering-standards.md).
 
 ### 3.4 Change the API contract
 
@@ -427,7 +427,7 @@ gh pr create --fill        # or open it on GitHub
   fix it on the branch.
 - Get a review ([code-review.md](code-review.md)), answer every comment.
 - Squash merge, delete the branch. The change is done when the
-  [Definition of Done](../DEFINITION_OF_DONE.md) holds.
+  [Definition of Done](definition-of-done.md) holds.
 
 ## 6. Configuration
 
@@ -1056,8 +1056,8 @@ docker-compose.yml        database, Redis, Mailpit, optional services, productio
 
 | Document                                                                                                                                                                                                                                             | Read it for                            |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| [ENGINEERING_STANDARDS.md](../ENGINEERING_STANDARDS.md)                                                                                                                                                                                              | the rules, in one page                 |
-| [CONTRIBUTING.md](../CONTRIBUTING.md), [DEFINITION_OF_DONE.md](../DEFINITION_OF_DONE.md), [definition-of-ready.md](definition-of-ready.md)                                                                                                           | how a change reaches `main`            |
+| [engineering-standards.md](engineering-standards.md)                                                                                                                                                                                                 | the rules, in one page                 |
+| [CONTRIBUTING.md](../CONTRIBUTING.md), [definition-of-done.md](definition-of-done.md), [definition-of-ready.md](definition-of-ready.md)                                                                                                              | how a change reaches `main`            |
 | [architecture.md](architecture.md), [api-conventions.md](api-conventions.md), [error-handling.md](error-handling.md), [database.md](database.md)                                                                                                     | how the code is organized              |
 | [how-to.md](how-to.md)                                                                                                                                                                                                                               | recipes for the usual changes          |
 | [testing.md](testing.md)                                                                                                                                                                                                                             | tests, coverage, budget                |

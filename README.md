@@ -80,12 +80,12 @@ apps/api      NestJS API (prisma/ for schema and migrations; observability/, inf
 apps/web      React SPA (nginx/ for the production web server)
 apps/landing  Astro public site (src/i18n/ holds every text, in English and Spanish)
 openapi/      the API contract
-e2e/          Playwright tests
+e2e/          Playwright tests and their configuration
 scripts/      repository tooling
-docs/         standards and guides
+docs/         engineering standards, Definition of Done and the guides
 infra/        infrastructure as code: Terraform for the DigitalOcean server target (optional)
-.github/      CI/CD, templates, Dependabot, CODEOWNERS, rulesets, pinned tool images
-.zap/         DAST rule levels
+.github/      CI/CD, templates, Dependabot, CODEOWNERS, rulesets, pinned tool images; the
+              release-please settings and the DAST rule levels
 ```
 
 ## Documentation
@@ -94,9 +94,9 @@ infra/        infrastructure as code: Terraform for the DigitalOcean server targ
   API module or endpoint, contract change, screen, E2E test, environment variable, role,
   dependency, pulling team changes). **Something failing?**
   [docs/troubleshooting.md](docs/troubleshooting.md).
-- [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md): the rules, in one page.
+- [docs/engineering-standards.md](docs/engineering-standards.md): the rules, in one page.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how a change gets from an idea to `main`.
-- [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md) and [docs/definition-of-ready.md](docs/definition-of-ready.md).
+- [docs/definition-of-done.md](docs/definition-of-done.md) and [docs/definition-of-ready.md](docs/definition-of-ready.md).
 - [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md).
 - **Going to production?** [docs/deploy-vps.md](docs/deploy-vps.md): the ready-made deployment to a
   Linux server with Docker (`DEPLOY_TARGET=vps`), by hand or, on DigitalOcean, with Terraform;

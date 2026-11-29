@@ -43,8 +43,8 @@ jobs:
           # pull request workflow runs on it. Without it, the workflow's token
           # opens it, and the next job starts CI on it.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+          config-file: .github/release-please-config.json
+          manifest-file: .github/.release-please-manifest.json
 
   # A pull request opened or updated with the workflow's token gets its
   # pull request runs only once someone approves them, and the ruleset

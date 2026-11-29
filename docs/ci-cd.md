@@ -185,7 +185,7 @@ live in `scripts/tool-images/Dockerfile`: under `.github/`, it refused every upd
 
 Versions follow [Semantic Versioning](https://semver.org/) and are derived from the Conventional
 Commits on `main` (the squashed pull request titles, docs/commits.md) by **release-please**
-(`release.yml`, `release-please-config.json`):
+(`release.yml`, `.github/release-please-config.json`):
 
 | Commits since the last release     | Next version (from 1.0.0) | Before 1.0.0 |
 | ---------------------------------- | ------------------------- | ------------ |
@@ -195,17 +195,17 @@ Commits on `main` (the squashed pull request titles, docs/commits.md) by **relea
 
 1. Every push to `main` updates one open **release pull request**: the version in the
    `package.json` files, `openapi/openapi.json` (`info.version`, which the API takes from its
-   `package.json`, so the contract test keeps passing) and `.release-please-manifest.json`, and the
-   new `CHANGELOG.md` entry (features, fixes, performance, reverts; housekeeping types are left
-   out).
+   `package.json`, so the contract test keeps passing) and
+   `.github/.release-please-manifest.json`, and the new `CHANGELOG.md` entry (features, fixes,
+   performance, reverts; housekeeping types are left out).
 2. Merging it (review and CI like any pull request) creates the tag `vX.Y.Z` (immutable) and the
    GitHub release with the same notes, then attaches the SBOM (`sbom.cdx.json`).
 3. Deploying is separate: run **Deploy** with the tag as the ref, staging first.
 
 A project created from the template continues from the template's version (`1.0.0` in
-`.release-please-manifest.json`): its first `fix` makes 1.0.1, its first `feat` 1.1.0. To choose
-another version, merge a pull request with the footer `Release-As: <version>` added to its commit
-message in the **Squash and merge** dialog. Changesets was not chosen: it suits packages published separately, with a changeset file per
+`.github/.release-please-manifest.json`): its first `fix` makes 1.0.1, its first `feat` 1.1.0.
+To choose another version, merge a pull request with the footer `Release-As: <version>` added to
+its commit message in the **Squash and merge** dialog. Changesets was not chosen: it suits packages published separately, with a changeset file per
 change; here the apps ship together under one version and the commit titles already say what
 changed. semantic-release would release on every merge; the release pull request lets the team
 choose the moment and review the notes.
