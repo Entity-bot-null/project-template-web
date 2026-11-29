@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/Entity-bot-null/project-template-web/compare/v2.1.0...v2.1.1) (2026-11-29)
+
+
+### Bug fixes
+
+* **deps:** force effect past GHSA-7589-6fvf-x4pw ([#138](https://github.com/Entity-bot-null/project-template-web/issues/138)) ([af7ae3e](https://github.com/Entity-bot-null/project-template-web/commit/af7ae3e69718e5de6e30bdb58ce87f8a0d7749e7))
+
 ## [2.1.0](https://github.com/Entity-bot-null/project-template-web/compare/v2.0.0...v2.1.0) (2026-10-25)
 
 
