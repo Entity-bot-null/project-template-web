@@ -66,6 +66,10 @@ ignoredOptionalDependencies:
 overrides:
   # GHSA-ggr8-5vv4-36mx (high), pinned at 7.1.5 by @prisma/config 7.10.
   '@prisma/config>deepmerge-ts': ^8.0.2
+  # GHSA-7589-6fvf-x4pw (high), pinned at 3.20.0 by @prisma/config 7.10: the
+  # schema the Prisma CLI validates prisma.config.ts with (the CLI, also in the
+  # migration image).
+  '@prisma/config>effect': ^3.22.1
   # GHSA-3f6p-5ww8-9rcr (high) and GHSA-rgwj-5xj2-c3m3 (moderate), pinned at
   # 3.15.3 by the prisma CLI 7.10 (MySQL support; this template uses PostgreSQL).
   'prisma>mysql2': ^3.24.5

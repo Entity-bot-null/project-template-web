@@ -637,7 +637,7 @@ mail without authentication: it is published on 127.0.0.1 only and is never part
 advisories fail the gate. Fix order: update the direct dependency; if the vulnerable package is
 pinned by a dependency, or is a transitive one `pnpm update` does not move (it updates direct
 dependencies only), add a scoped override in `pnpm-workspace.yaml` naming the advisory (those there
-now: two packages pinned by the Prisma CLI, `multer` pinned by `@nestjs/platform-express`,
+now: three packages pinned by the Prisma CLI, `multer` pinned by `@nestjs/platform-express`,
 `body-parser` and `fast-uri` within their parents' ranges); if neither is possible, document an
 exception with the advisory, why it is not exploitable here, and a review date, in the pull request
 and here.
